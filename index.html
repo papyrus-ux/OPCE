@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Organização de Paz Continental de Eurásia</title>
+<meta name="claude:search" content="Painel de uma organização de paz fictícia, nos moldes da ONU, para um RP entre amigos. Mesa redonda em 3D com os delegados de Altamar, Solarius e Astéria, login por chave de país, resoluções com votação, crises e linha do tempo, com registro compartilhado que permanece salvo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f8;--bg2:#d9e5f4;--card:rgba(255,255,255,.8);--tx:#122033;--mu:#586a80;--ac:#2563a8;--ac2:#b8892f;--bd:rgba(20,40,70,.14);--ok:#1b8a5a;--no:#c23f3a;--wa:#946d12;--c0:#2a74b5;--c1:#d9a521;--c2:#2fb3c7;--sh:0 12px 30px -16px rgba(10,30,60,.4);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09111e;--bg2:#12223a;--card:rgba(24,40,64,.74);--tx:#eaf0f8;--mu:#97a8bf;--ac:#5aa7d8;--ac2:#d3b06a;--bd:rgba(150,180,220,.17);--ok:#4fb286;--no:#e0726b;--wa:#d3b06a;--sh:0 14px 34px -16px rgba(0,0,0,.75)}}
+:root[data-theme="dark"]{--bg:#09111e;--bg2:#12223a;--card:rgba(24,40,64,.74);--tx:#eaf0f8;--mu:#97a8bf;--ac:#5aa7d8;--ac2:#d3b06a;--bd:rgba(150,180,220,.17);--ok:#4fb286;--no:#e0726b;--wa:#d3b06a;--sh:0 14px 34px -16px rgba(0,0,0,.75)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 50% -60px,var(--bg2),transparent 70%),var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0}
+h1{font-size:1.65rem;line-height:1.2;letter-spacing:.2px}
+h2{font-size:1.1rem;margin-bottom:8px}
+.hero{position:relative;margin:-20px -16px 18px;height:390px;overflow:hidden;border-radius:0 0 28px 28px;background:radial-gradient(60% 65% at 50% 66%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 72%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--bd)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.ht{position:absolute;left:0;right:0;top:0;padding:20px 20px 28px;pointer-events:none;background:linear-gradient(180deg,var(--bg2) 30%,transparent)}
+.fl{display:block;height:30px;width:auto;border-radius:4px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.crest{display:block;width:38px;height:3px;border-radius:2px;background:var(--ac2);margin-bottom:10px}
+.sub{color:var(--mu);margin:4px 0 0;font-size:.92rem}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--mu);pointer-events:none;margin:0}
+nav{position:sticky;top:8px;z-index:5;display:flex;gap:4px;padding:5px;margin:0 0 16px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);overflow-x:auto}
+nav button{flex:1;white-space:nowrap;background:none;color:var(--mu);border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
+nav button.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#7fb6ff));color:#fff;font-weight:600}
+.card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+input,textarea,select{width:100%;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit;margin-bottom:10px}
+input[readonly]{opacity:.7}
+textarea{min-height:72px;resize:vertical}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:4px}
+button.pri{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#7fb6ff));color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px -8px var(--ac)}
+button.ghost{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{margin:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 11px;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent)}
+.ok{color:var(--ok)}.no{color:var(--no)}.wa{color:var(--wa)}
+.meta{color:var(--mu);font-size:.85rem;margin:2px 0 8px}
+.v{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.v b{min-width:76px;font-weight:600;font-size:.9rem}
+.v button{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:10px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;transition:background .15s}
+.v button:disabled{opacity:.4;cursor:not-allowed}
+.v button.s.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.v button.n.on{background:var(--no);border-color:var(--no);color:#fff}
+.v button.a.on{background:var(--mu);border-color:var(--mu);color:var(--bg)}
+.tl{border-left:2px solid var(--bd);margin-left:6px;padding-left:16px}
+.tl>div{margin-bottom:16px;position:relative}
+.tl>div::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.empty{color:var(--mu);text-align:center;padding:26px 10px}
+#msg{color:var(--no);font-size:.9rem;min-height:1.2em;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><canvas id="c" role="img" aria-label="Mesa redonda com os três delegados reunidos"></canvas><div class="ht"><img id="fl" class="fl" alt="Bandeira da organização"><h1>Organização de Paz Continental de Eurásia</h1><p class="sub">Assembleia dos três países do continente.</p></div><p class="hint">Arraste para girar. Quem agiu por último aparece falando.</p></div>
+<div id="login"></div>
+<div id="msg" role="status"></div>
+<nav id="nav"></nav>
+<div id="app"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const FLAG="data:image/png;base64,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";
+const $=s=>document.querySelector(s);$("#fl").src=FLAG;
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D=[{n:"República de Altamar",g:"Lúcio"},{n:"Solarius",g:"Caramelo"},{n:"Astéria",g:"Gersus"}];
+const SH=["Altamar","Solarius","Astéria"],COL=[0x2a74b5,0xd9a521,0x5fd0e0];
+const K={L:0,R:1,G:2};
+let S={rules:{tie:"rej",veto:-1,pres:0},p:D.map(x=>({...x})),res:[],cri:[],log:[],data:"Janeiro de 2020"},db=null,me=-1,tab="res",dirty=false,sp=-1,loaded=false;
+try{const m=localStorage.getItem("eur-me");if(m!==null&&+m>=0&&+m<3)me=+m}catch(e){}
+const T={res:"Resoluções",cri:"Crises",log:"Linha do tempo",p:"Países",reg:"Regras"};
+function msg(t){$("#msg").textContent=t||""}
+function fail(e){msg("Não foi possível salvar: "+((e&&e.message)||"erro de conexão"))}
+function put(p,o){if(!db||me<0)return;return db.doc(p).set(o).catch(fail)}
+function upd(p,o){if(!db||me<0)return;return db.doc(p).update(o).catch(fail)}
+function lg(t){put("log/"+Date.now()+"-"+me,{ts:Date.now(),d:S.data,t,c:me})}
+function login(){const k=$("#k").value.trim().toUpperCase();if(!Object.prototype.hasOwnProperty.call(K,k)){msg("Chave inválida.");return}me=K[k];try{localStorage.setItem("eur-me",me)}catch(e){}msg("");document.activeElement.blur();R(1)}
+function logout(){me=-1;document.activeElement.blur();try{localStorage.removeItem("eur-me")}catch(e){}R()}
+function go(t){tab=t;R()}
+function pend(v){return[0,1,2].some(c=>!v||!v[c])}
+function st(r){if(pend(r.v))return["Em votação","wa"];const g=S.rules,w=c=>g.tie=="pres"&&c==g.pres?2:1,n=x=>[0,1,2].filter(c=>r.v[c]==x).reduce((a,c)=>a+w(c),0);if(g.veto>=0&&r.v[g.veto]=="n")return["Vetada","no"];return n("s")>n("n")?["Aprovada","ok"]:["Rejeitada","no"]}
+function addR(){document.activeElement.blur();const t=$("#rt").value.trim();if(!t||me<0)return;put("res/"+Date.now()+"-"+me,{ts:Date.now(),t,x:$("#rx").value.trim(),a:me,d:S.data,v:{}});lg(S.p[me].n+" propôs a resolução “"+t+"”.")}
+function vt(id,c,v){const r=S.res.find(x=>x.id==id);if(!r||c!=me)return;const was=pend(r.v),nv={...r.v,[c]:v};upd("res/"+id,{v:nv});if(was&&!pend(nv))lg("Resolução “"+r.t+"”: "+st({v:nv})[0].toLowerCase()+".")}
+function addC(){document.activeElement.blur();const t=$("#ct").value.trim();if(!t||me<0)return;put("cri/"+Date.now()+"-"+me,{ts:Date.now(),t,x:$("#cx").value.trim(),d:S.data,open:true});lg("Crise aberta por "+S.p[me].n+": “"+t+"”.")}
+function tg(id){const c=S.cri.find(x=>x.id==id);if(!c)return;upd("cri/"+id,{open:!c.open});lg("Crise “"+c.t+"”: "+(c.open?"encerrada.":"reaberta."))}
+function ep(i,f,v){if(i!=me)return;put("paises/"+i,{...S.p[i],[f]:v})}
+function ed(v){if(me>=0)put("meta/jogo",{data:v})}
+let dc=null;
+function del(p){if(!db||me<0)return;return db.doc(p).delete().catch(fail)}
+function dx(k,id,b){const key=k+id,it=S[k].find(x=>x.id==id);if(!it||me<0)return;const ok=k=="res"?it.a==me&&[0,1,2].every(c=>c==me||!(it.v&&it.v[c])):id.split("-").pop()==me;if(!ok)return;if(dc!=key){dc=key;b.textContent="Toque de novo para excluir";setTimeout(()=>{if(dc==key){dc=null;b.textContent="Excluir"}},4000);return}dc=null;del(k+"/"+id);lg(S.p[me].n+" excluiu "+(k=="res"?"a resolução":"a crise")+" “"+it.t+"”.")}
+function cp(b){if(me<0||!S.prop||S.prop.by!=me)return;if(dc!="prop"){dc="prop";b.textContent="Toque de novo para cancelar";setTimeout(()=>{if(dc=="prop"){dc=null;b.textContent="Cancelar proposta"}},4000);return}dc=null;put("meta/proposta",{});lg(S.p[me].n+" cancelou a proposta de mudança de regras.")}
+function rt(g){g=g||S.rules;return "Aprovada se houver mais votos Sim do que Não."+(g.tie=="pres"?" O voto de "+SH[g.pres]+" (presidência) vale dobrado.":" Empate é rejeitada.")+(g.veto>=0?" "+SH[g.veto]+" tem poder de veto: um Não dele derruba a resolução.":"")+" Cada país vota só por si."}
+function pr(){if(me<0)return;const q=x=>$(x).value;put("meta/proposta",{by:me,r:{pres:+q("#rp"),tie:q("#rq"),veto:+q("#rv")},ok:{[me]:true}});lg(S.p[me].n+" propôs mudar as regras da assembleia.")}
+function ac(v){if(me<0||!S.prop||!S.prop.r)return;if(!v){put("meta/proposta",{});lg(S.p[me].n+" recusou a mudança de regras.");return}const ok={...S.prop.ok,[me]:true};if([0,1,2].every(c=>ok[c])){put("meta/regras",S.prop.r);put("meta/proposta",{});lg("Novas regras aprovadas pelos três países.")}else{put("meta/proposta",{...S.prop,ok});lg(S.p[me].n+" aceitou a mudança de regras.")}}
+function R(f){
+if(!f&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&$("#main-app").contains(document.activeElement)){dirty=true;return}
+dirty=false;
+$("#login").innerHTML=me<0?`<div class="card"><h2>Entrar</h2><label for="k">Chave do seu país</label><div class="row"><input id="k" autocomplete="off" maxlength="8" onkeydown="if(event.key=='Enter')login()"><button class="pri" onclick="login()">Entrar</button></div><p class="meta" style="margin:8px 0 0">Sem login você só visualiza. Com a chave você age apenas pelo seu país.</p></div>`:`<div class="card row" style="justify-content:space-between"><div><b>${E(S.p[me].n)}</b><div class="meta" style="margin:0">Governante: ${E(S.p[me].g)}</div></div><button class="ghost" onclick="logout()">Sair</button></div>`;
+$("#nav").innerHTML=Object.keys(T).map(k=>`<button class="${k==tab?"on":""}" onclick="go('${k}')">${T[k]}</button>`).join("");
+let h=`<div class="card"><label for="dt">Data do jogo</label><input id="dt" value="${E(S.data)}" ${me<0?"readonly":""} onchange="ed(this.value)" style="margin:0"></div>`;
+if(!db&&loaded)h+="";
+if(tab=="res"){
+if(me>=0)h+=`<div class="card"><h2>Nova resolução</h2><label for="rt">Título</label><input id="rt"><label for="rx">Texto</label><textarea id="rx"></textarea><button class="pri" onclick="addR()">Propor por ${E(SH[me])}</button></div>`;
+h+=S.res.length?S.res.map(r=>{const s=st(r);return`<div class="card" style="border-left:4px solid var(--c${r.a})"><div class="top"><h2>${E(r.t)}</h2><span class="tag ${s[1]}">${s[0]}</span></div><div class="meta">${E(S.p[r.a].n)} · ${E(r.d)}</div>${r.x?`<p style="margin:0 0 6px">${E(r.x).replace(/\n/g,"<br>")}</p>`:""}${S.p.map((p,c)=>`<div class="v"><b style="color:var(--c${c})">${SH[c]}</b>${[["s","Sim"],["n","Não"],["a","Abstenção"]].map(o=>`<button class="${o[0]} ${r.v&&r.v[c]==o[0]?"on":""}" ${c!=me?"disabled":""} onclick="vt('${r.id}',${c},'${o[0]}')">${o[1]}</button>`).join("")}</div>`).join("")}<p class="meta" style="margin-top:10px">${rt()}</p>${me==r.a&&[0,1,2].every(c=>c==me||!(r.v&&r.v[c]))?`<button class="ghost" onclick="dx('res','${r.id}',this)">Excluir</button>`:""}</div>`}).join(""):`<div class="empty">${db||!loaded?"Nenhuma resolução ainda.":"Registro indisponível."}</div>`}
+if(tab=="cri"){
+if(me>=0)h+=`<div class="card"><h2>Nova crise</h2><label for="ct">Título</label><input id="ct"><label for="cx">O que aconteceu</label><textarea id="cx"></textarea><button class="pri" onclick="addC()">Abrir crise</button></div>`;
+h+=S.cri.length?S.cri.map(c=>`<div class="card"><div class="top"><h2>${E(c.t)}</h2><span class="tag ${c.open?"no":"ok"}">${c.open?"Aberta":"Encerrada"}</span></div><div class="meta">${E(c.d)}</div>${c.x?`<p style="margin:0 0 10px">${E(c.x).replace(/\n/g,"<br>")}</p>`:""}${me>=0?`<button class="ghost" onclick="tg('${c.id}')">${c.open?"Encerrar crise":"Reabrir crise"}</button>`:""}${me>=0&&c.id.split("-").pop()==me?` <button class="ghost" onclick="dx('cri','${c.id}',this)">Excluir</button>`:""}</div>`).join(""):`<div class="empty">Nenhuma crise registrada.</div>`}
+if(tab=="log")h+=S.log.length?`<div class="card"><div class="tl">${S.log.map(l=>`<div><div class="meta" style="margin:0">${E(l.d)}</div>${E(l.t)}</div>`).join("")}</div></div>`:`<div class="empty">A linha do tempo se preenche conforme vocês propõem e votam.</div>`;
+if(tab=="p")h+=S.p.map((p,i)=>`<div class="card"><label>Nome do país</label><input value="${E(p.n)}" ${i!=me?"readonly":""} onchange="ep(${i},'n',this.value)"><label>Governante</label><input value="${E(p.g)}" ${i!=me?"readonly":""} onchange="ep(${i},'g',this.value)" style="margin:0"></div>`).join("");
+if(tab=="reg"){const g=S.rules,dis=me<0?"disabled":"",op=(v,t,c)=>`<option value="${v}" ${c==v?"selected":""}>${t}</option>`,cs=c=>SH.map((x,i)=>op(i,x,c)).join("");h+=`<div class="card"><h2>Regras da assembleia</h2><label for="rp">Presidência</label><select id="rp" ${dis}>${cs(g.pres)}</select><label for="rq">Desempate</label><select id="rq" ${dis}>${op("rej","Empate rejeita a resolução",g.tie)}${op("pres","Voto da presidência vale dobrado",g.tie)}</select><label for="rv">Poder de veto</label><select id="rv" ${dis}>${op(-1,"Ninguém",g.veto)}${cs(g.veto)}</select><p class="meta" style="margin:0 0 10px">Regras em vigor: ${rt()}</p>${me>=0?`<button class="pri" onclick="pr()">Propor mudança</button><p class="meta" style="margin:8px 0 0">Mude os campos acima e proponha. Só vale se os três países aceitarem.</p>`:""}</div>`+(S.prop?`<div class="card"><h2>Mudança proposta por ${E(SH[S.prop.by])}</h2><p class="meta">${rt(S.prop.r)}</p>${[0,1,2].map(c=>`<div class="v"><b>${SH[c]}</b><span class="tag ${S.prop.ok[c]?"ok":"wa"}">${S.prop.ok[c]?"Aceitou":"Aguardando"}</span></div>`).join("")}${me>=0&&!S.prop.ok[me]?`<div class="v" style="margin-top:10px"><button class="pri" onclick="ac(true)">Aceitar</button><button class="ghost" onclick="ac(false)">Recusar</button></div>`:""}${me==S.prop.by?`<div class="v" style="margin-top:10px"><button class="ghost" onclick="cp(this)">Cancelar proposta</button></div>`:""}</div>`:"")}
+$("#app").innerHTML=h}
+document.addEventListener("focusout",()=>{if(dirty)setTimeout(R,50)});
+$("#app").id="app";
+(function(){const a=$("#app");a.setAttribute("id","app");const w=document.createElement("div");w.id="main-app";a.parentNode.insertBefore(w,a);w.appendChild($("#login"));w.appendChild($("#nav"));w.appendChild(a)})();
+R(1);
+setTimeout(()=>{if(!loaded)msg("O registro está demorando para carregar. Confira sua conexão e se você tem acesso à página.")},10000);
+if(window.claude)claude.use("db").then(d=>{db=d;if(!d){msg("Registro indisponível: abra a página pelo Claude, com acesso concedido.");R();return}
+const sub=(c,fn)=>d.collection(c).onSnapshot(s=>{fn(s.docs);loaded=true;if(!/Não foi/.test($("#msg").textContent))msg("");R()},()=>msg("Erro ao carregar o registro."));
+const L=ds=>ds.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.ts-a.ts);
+sub("res",ds=>S.res=L(ds));
+sub("cri",ds=>S.cri=L(ds));
+sub("log",ds=>{S.log=L(ds);sp=S.log.length?S.log[0].c:-1});
+sub("paises",ds=>ds.forEach(x=>{const i=+x.id;if(i>=0&&i<3)S.p[i]={...D[i],...x.data()}}));
+sub("meta",ds=>ds.forEach(x=>{if(x.id=="jogo"&&x.data().data)S.data=x.data().data;if(x.id=="regras")S.rules={...S.rules,...x.data()};if(x.id=="proposta")S.prop=x.data().r?x.data():null}));
+}).catch(()=>msg("Registro indisponível."));
+/* mesa 3D */
+(function(){try{
+const TH=window.THREE;if(!TH)return;
+const cv=$("#c"),ren=new TH.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=TH.PCFSoftShadowMap;
+const sc=new TH.Scene(),cam=new TH.PerspectiveCamera(42,1,.1,60);
+sc.add(new TH.HemisphereLight(0xd6e4ff,0x1a2230,.75));
+const dl=new TH.DirectionalLight(0xffffff,.6);dl.position.set(4,8,5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);
+const sh=dl.shadow.camera;sh.left=sh.bottom=-5;sh.right=sh.top=5;sh.far=22;sc.add(dl);
+const pl=new TH.PointLight(0xffe3b0,.9,14);pl.position.set(0,3.3,0);sc.add(pl);
+const root=new TH.Group();sc.add(root);
+const MT=(c,r,m)=>{const o=new TH.MeshStandardMaterial({color:c,roughness:r==null?.6:r,metalness:m||0});o.side=TH.DoubleSide;return o};
+const BM=(c,o)=>new TH.MeshBasicMaterial({color:c,transparent:true,opacity:o==null?1:o,side:TH.DoubleSide,depthWrite:false});
+const mesh=(g,m,x,y,z)=>{const o=new TH.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.castShadow=o.receiveShadow=true;return o};
+const fx=(g,m,y)=>{const o=new TH.Mesh(g,m);o.position.y=y;return o};
+const V=(x,y,z)=>new TH.Vector3(x,y,z);
+const limb=(a,b,r,m)=>{const d=b.clone().sub(a),L=d.length(),o=mesh(new TH.CylinderGeometry(r,r*.9,L,10),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
+root.add(mesh(new TH.CylinderGeometry(4.3,4.3,.1,64),MT(0x16233a,.85),0,-.06,0));
+[[2.95,3.0,.55],[3.7,3.73,.3]].forEach(r=>{const o=new TH.Mesh(new TH.RingGeometry(r[0],r[1],96),BM(0x5aa7d8,r[2]));o.rotation.x=-Math.PI/2;o.position.y=.012;root.add(o)});
+const prof=[[0,.8],[1.5,.8],[1.58,.77],[1.6,.72],[1.52,.67],[.6,.66],[.4,.5],[.45,.03],[0,.03]].map(p=>new TH.Vector2(p[0],p[1]));
+root.add(mesh(new TH.LatheGeometry(prof,64),MT(0x4a2f20,.35,.1)));
+const ec=document.createElement("canvas");ec.width=ec.height=512;const ex=ec.getContext("2d");
+ex.fillStyle="#0f1c30";ex.beginPath();ex.arc(256,256,256,0,7);ex.fill();
+["#2a74b5","#d9a521","#34b8cc"].forEach((c,i)=>{ex.strokeStyle=c;ex.lineWidth=26;ex.beginPath();ex.arc(256,256,210,i*2.0944+.12,(i+1)*2.0944-.12);ex.stroke()});
+ex.fillStyle="#e9eef6";ex.textAlign="center";ex.font="bold 50px Georgia,serif";ex.fillText("EURÁSIA",256,254);ex.font="26px Georgia,serif";ex.fillStyle="#c8a45c";ex.fillText("Organização de Paz",256,298);
+const em=new TH.Mesh(new TH.CircleGeometry(1.25,64),new TH.MeshStandardMaterial({map:new TH.CanvasTexture(ec),roughness:.5}));em.rotation.x=-Math.PI/2;em.position.y=.802;em.receiveShadow=true;root.add(em);
+const br=mesh(new TH.TorusGeometry(1.26,.018,8,80),MT(0xc8a45c,.3,.8),0,.806,0);br.rotation.x=Math.PI/2;root.add(br);
+const rg=fx(new TH.TorusGeometry(1,.035,10,64),BM(0xfff1c9),3.4);rg.rotation.x=Math.PI/2;root.add(rg);
+root.add(fx(new TH.CylinderGeometry(1,1.6,2.55,40,1,true),BM(0xffe9b8,.06),2.1));
+const wm=MT(0x93a6c2,.9);wm.side=TH.BackSide;const wn=MT(0x2c3d57,.8);wn.side=TH.BackSide;const gold=MT(0xc8a45c,.3,.8),wood=MT(0x3a2a1e,.6);
+const rw=new TH.Mesh(new TH.CylinderGeometry(6.2,6.2,4,72,1,true),wm);rw.position.y=2;rw.receiveShadow=true;root.add(rw);
+const rw2=new TH.Mesh(new TH.CylinderGeometry(6.18,6.18,1.1,72,1,true),wn);rw2.position.y=.55;root.add(rw2);
+const wc=document.createElement("canvas");wc.width=wc.height=512;const wx=wc.getContext("2d");
+for(let n=0;n<16;n++){wx.fillStyle="hsl(28,"+(34+n%3*4)+"%,"+(28+(n*7)%9)+"%)";wx.fillRect(n*32,0,32,512)}
+wx.strokeStyle="rgba(0,0,0,.35)";for(let n=0;n<16;n++){wx.beginPath();wx.moveTo(n*32,0);wx.lineTo(n*32,512);wx.stroke()}
+root.add(mesh(new TH.CylinderGeometry(6.2,6.2,.1,72),new TH.MeshStandardMaterial({map:new TH.CanvasTexture(wc),roughness:.6}),0,-.12,0));
+const deco=[];
+const onWall=(deg,y,rad)=>{const a=deg*Math.PI/180,g=new TH.Group();g.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);g.lookAt(0,y,0);root.add(g);deco.push({g,x:g.position.x,z:g.position.z});return g};
+const dr=onWall(270,0,6.12);
+dr.add(mesh(new TH.BoxGeometry(1.5,2.5,.14),wood,0,1.25,0));
+dr.add(mesh(new TH.BoxGeometry(1.24,2.34,.08),MT(0x7a5236,.55),0,1.2,.06));
+[.6,1.75].forEach(y=>dr.add(mesh(new TH.BoxGeometry(.9,.8,.03),MT(0x8a6040,.6),0,y,.11)));
+dr.add(mesh(new TH.SphereGeometry(.05,12,10),gold,.46,1.1,.14));
+[228,312].forEach(d=>{const w=onWall(d,2.2,6.12);w.add(mesh(new TH.BoxGeometry(1.4,1.8,.12),wood,0,0,0));
+const gl=new TH.Mesh(new TH.PlaneGeometry(1.2,1.6),BM(0xbfe0ff,.95));gl.position.z=.07;w.add(gl);
+w.add(mesh(new TH.BoxGeometry(.05,1.6,.04),wood,0,0,.09));w.add(mesh(new TH.BoxGeometry(1.2,.05,.04),wood,0,0,.09))});
+const art=(c1,c2)=>{const c=document.createElement("canvas");c.width=256;c.height=176;const x=c.getContext("2d"),gr=x.createLinearGradient(0,0,256,176);gr.addColorStop(0,c1);gr.addColorStop(1,c2);x.fillStyle=gr;x.fillRect(0,0,256,176);x.fillStyle="rgba(255,255,255,.55)";x.beginPath();x.arc(170,70,34,0,7);x.fill();x.fillStyle="rgba(10,20,40,.55)";x.beginPath();x.moveTo(0,176);x.lineTo(90,90);x.lineTo(150,176);x.fill();x.beginPath();x.moveTo(100,176);x.lineTo(190,110);x.lineTo(256,176);x.fill();return new TH.CanvasTexture(c)};
+[[190,"#2a74b5","#d9a521"],[350,"#34b8cc","#1f2d44"]].forEach(a=>{const w=onWall(a[0],2.3,6.12);w.add(mesh(new TH.BoxGeometry(1.2,.84,.05),gold,0,0,0));const pc=new TH.Mesh(new TH.PlaneGeometry(1.06,.72),new TH.MeshBasicMaterial({map:art(a[1],a[2])}));pc.position.z=.03;w.add(pc)});
+const plant=(deg,s)=>{const a=deg*Math.PI/180,g=new TH.Group(),x=Math.cos(a)*5.5,z=Math.sin(a)*5.5;g.position.set(x,0,z);g.scale.setScalar(s);
+g.add(mesh(new TH.CylinderGeometry(.3,.22,.45,16),MT(0xe9e4da,.5),0,.22,0));
+for(let n=0;n<10;n++){const b=n*2.4,l=mesh(new TH.SphereGeometry(.2,10,8),MT([0x2f7d46,0x3d9455,0x246b3b][n%3],.7),Math.cos(b)*.16,.9+(n%4)*.2,Math.sin(b)*.16);l.scale.set(.5,1.7,.12);l.rotation.set(Math.sin(b)*.55,0,-Math.cos(b)*.55);g.add(l)}
+root.add(g);deco.push({g,x,z})};
+[[250,1.1],[290,1.25],[205,1],[335,1],[165,1.2],[15,1.1]].forEach(p=>plant(p[0],p[1]));
+const SK=[0xe3b58f,0x8d5a3b,0xf1c9a5],HR=[0x2b1d14,0x15110f,0x8a5a2b],hds=[],labs=[],fa=[],rings=[],tors=[];
+COL.forEach((col,i)=>{
+const g=new TH.Group(),a=i*Math.PI*2/3+Math.PI/2;g.position.set(Math.cos(a)*2.45,0,Math.sin(a)*2.45);g.lookAt(0,0,0);
+const dk=MT(0x1f2d44,.7),sk=MT(SK[i],.6),cm=MT(col,.4,.1),ch=MT(0x24324a,.5),mt=MT(0x9aa7b8,.3,.8);
+g.add(mesh(new TH.CylinderGeometry(.4,.4,.07,28),ch,0,.5,0));
+g.add(mesh(new TH.CylinderGeometry(.05,.05,.38,10),mt,0,.3,0));
+g.add(mesh(new TH.CylinderGeometry(.3,.34,.04,24),mt,0,.07,0));
+g.add(mesh(new TH.CylinderGeometry(.46,.46,.72,28,1,true,Math.PI-.95,1.9),ch,0,.92,0));
+const tp=[[0,0],[.22,0],[.27,.22],[.31,.46],[.27,.6],[.12,.66],[0,.66]].map(p=>new TH.Vector2(p[0],p[1]));
+const tor=mesh(new TH.LatheGeometry(tp,24),dk,0,.54,0);g.add(tor);tors.push(tor);
+g.add(mesh(new TH.BoxGeometry(.15,.42,.02),MT(0xf2f4f8,.8),0,.93,.285));
+g.add(mesh(new TH.BoxGeometry(.05,.3,.02),cm,0,.9,.3));
+g.add(mesh(new TH.SphereGeometry(.025,10,8),mt,.13,1.02,.27));
+g.add(mesh(new TH.CylinderGeometry(.065,.08,.12,12),sk,0,1.23,0));
+const hd=new TH.Group();hd.position.set(0,1.42,0);
+const hh=mesh(new TH.SphereGeometry(.2,24,18),sk);hh.scale.set(1,1.14,1.04);hd.add(hh);
+const hm=MT(HR[i],.8),cap=mesh(new TH.SphereGeometry(.215,24,12,0,Math.PI*2,0,Math.PI/2),hm,0,.04,-.015);cap.scale.set(1,1.1,1.06);hd.add(cap);
+if(i==1){const lg=mesh(new TH.SphereGeometry(.2,16,12),hm,0,-.06,-.09);lg.scale.set(1.08,1.25,.75);hd.add(lg)}
+if(i==2)hd.add(mesh(new TH.SphereGeometry(.075,12,10),hm,0,.26,-.1));
+const ns=mesh(new TH.ConeGeometry(.03,.07,8),sk,0,-.02,.2);ns.rotation.x=Math.PI/2;hd.add(ns);
+[-1,1].forEach(s=>{hd.add(mesh(new TH.SphereGeometry(.026,10,8),MT(0x111111,.3),s*.075,.03,.19));hd.add(mesh(new TH.SphereGeometry(.04,10,8),sk,s*.2,0,0))});
+g.add(hd);hds.push(hd);
+[-1,1].forEach(s=>{const sd=V(s*.3,1.1,0),el=V(s*.4,.88,.4),hn=V(s*.2,.84,.98),rel=hn.clone().sub(el);
+g.add(limb(sd,el,.058,dk));const fg=new TH.Group();fg.position.copy(el);fg.add(limb(V(0,0,0),rel,.05,dk));
+const hand=mesh(new TH.SphereGeometry(.052,12,10),sk);hand.position.copy(rel);fg.add(hand);g.add(fg);if(s==1)fa.push(fg)});
+const tb=mesh(new TH.BoxGeometry(.5,.02,.34),MT(0x10151f,.3,.4),0,.815,1.35);tb.rotation.x=-.2;g.add(tb);
+const scr=new TH.Mesh(new TH.PlaneGeometry(.44,.28),BM(col,.8));scr.rotation.x=-Math.PI/2-.2;scr.position.set(0,.828,1.35);g.add(scr);
+g.add(mesh(new TH.CylinderGeometry(.01,.012,.45,8),mt,.55,1.03,1.2));
+g.add(mesh(new TH.BoxGeometry(.3,.18,.012),cm,.7,1.18,1.2));
+const c2=document.createElement("canvas");c2.width=256;c2.height=64;const x=c2.getContext("2d");
+x.fillStyle="rgba(10,20,35,.85)";x.fillRect(0,0,256,64);x.fillStyle="#"+col.toString(16).padStart(6,"0");x.fillRect(0,58,256,6);
+x.fillStyle="#fff";x.font="bold 30px Georgia,serif";x.textAlign="center";x.fillText(SH[i],128,40);
+const spr=new TH.Sprite(new TH.SpriteMaterial({map:new TH.CanvasTexture(c2),transparent:true}));spr.scale.set(1.7,.425,1);spr.position.set(0,2.1,0);g.add(spr);labs.push(spr);
+const rn=new TH.Mesh(new TH.RingGeometry(.6,.78,40),BM(col,0));rn.rotation.x=-Math.PI/2;rn.position.y=.02;g.add(rn);rings.push(rn);
+root.add(g)});
+const gd=MT(0xc8a45c,.3,.8),fp=new TH.Group(),fa2=Math.PI*5/6;fp.position.set(Math.cos(fa2)*3.45,0,Math.sin(fa2)*3.45);fp.lookAt(0,0,0);
+fp.add(mesh(new TH.CylinderGeometry(.03,.04,2.6,10),gd,0,1.3,0));fp.add(mesh(new TH.SphereGeometry(.06,12,10),gd,0,2.62,0));
+const fm=new TH.Mesh(new TH.PlaneGeometry(1.3,.65,12,1),new TH.MeshStandardMaterial({map:new TH.TextureLoader().load(FLAG),side:TH.DoubleSide,roughness:.8}));fm.position.set(.65,2.2,0);fm.castShadow=true;fp.add(fm);root.add(fp);
+const fpos=fm.geometry.attributes.position;
+let ry=0,vy=0,drag=false,lx=0,t=0,lw=0,lh=0,k=1;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+cv.onpointerdown=e=>{drag=true;lx=e.clientX;vy=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(drag){const d=(e.clientX-lx)*.008;ry+=d;vy=d;lx=e.clientX}};
+cv.onpointerup=cv.onpointercancel=()=>{drag=false};
+(function f(){requestAnimationFrame(f);if(document.hidden)return;
+const w=cv.clientWidth,h=cv.clientHeight;if(w!=lw||h!=lh){lw=w;lh=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();k=Math.max(1,1.1/cam.aspect)}
+t+=.016;const e=rm?0:1;if(!drag){ry+=vy;vy*=.93;if(!rm&&Math.abs(vy)<.001)ry+=.0016}
+root.rotation.y=ry;{const cs=Math.cos(ry),sn=Math.sin(ry);deco.forEach(d=>{d.g.visible=(-d.x*sn+d.z*cs)<3})}cam.position.set(Math.sin(t*.15)*.35*e,4.7*k,7.1*k);cam.lookAt(0,1.45,0);
+hds.forEach((hd,i)=>{const on=i==sp;hd.position.y=1.42+(on?Math.sin(t*7)*.03*e:Math.sin(t*1.3+i)*.004*e);hd.rotation.y=on?0:Math.sin(t*.5+i*2)*.3*e;
+fa[i].rotation.x=on?-.55*(1+Math.sin(t*5))/2*e:0;labs[i].material.opacity=(sp<0||on)?1:.6;
+rings[i].material.opacity=on?.45+.25*Math.sin(t*4):0;tors[i].scale.y=1+Math.sin(t*1.5+i)*.008*e});
+if(!rm){for(let n=0;n<fpos.count;n++){const x=fpos.getX(n);fpos.setZ(n,Math.sin(x*5-t*3)*.05*((x+.65)/1.3))}fpos.needsUpdate=true}
+ren.render(sc,cam)})();
+}catch(e){}})();
+</script>
+</body>
+</html>
